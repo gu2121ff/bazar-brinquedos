@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar de Brinquedos - A sua loja de diversão!</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Configuração de fonte padrão e cores lúdicas */
+        :root {
+            --color-primary: #1E90FF; /* Azul Brilhante */
+            --color-secondary: #FFD700; /* Amarelo Ouro */
+            --color-accent: #FF69B4; /* Rosa Choque */
+            --color-bg-light: #F0F8FF; /* Azul Claro Almofada */
+            --color-text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-light);
+        }
+
+        .header-bg {
+            background-color: var(--color-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #FA58A0; /* Um rosa um pouco mais escuro */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero-title {
+            text-shadow: 3px 3px 0px var(--color-secondary);
+        }
+
+        /* Animação de entrada para elementos */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="header-bg shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <!-- Logotipo/Nome da Empresa -->
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#" class="text-3xl font-extrabold text-white tracking-tight">
+                        <span class="text-yellow-300">Bazar</span> de Brinquedos
+                    </a>
+                </div>
+                
+                <!-- Navegação Principal (Desktop) -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#inicio" class="text-base font-medium text-white hover:text-yellow-300 transition duration-150">Início</a>
+                    <a href="#produtos" class="text-base font-medium text-white hover:text-yellow-300 transition duration-150">Brinquedos</a>
+                    <a href="#sobre" class="text-base font-medium text-white hover:text-yellow-300 transition duration-150">Sobre Nós</a>
+                    <a href="#contato" class="text-base font-medium text-white hover:text-yellow-300 transition duration-150">Contato</a>
+                </nav>
+
+                <!-- Botão de Ação (Desktop) -->
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <a href="#produtos" class="whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-xl text-base font-medium btn-primary card-shadow">
+                        Compre Agora
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Mobile (simples, não funcional no escopo de um único arquivo sem JS de menu) -->
+        <div class="md:hidden p-4 text-center text-white bg-blue-700">
+             Menu: Início | Brinquedos | Contato
+        </div>
+    </header>
+
+    <main class="pt-10">
+        <!-- Seção Principal (Hero) -->
+        <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left animate-fade-in">
+                    <h1 class="mt-4 text-4xl tracking-tight font-extrabold text-gray-900 sm:mt-5 sm:text-6xl lg:mt-6 xl:text-6xl">
+                        <span class="block text-blue-800">Alegria e Diversão</span>
+                        <span class="block text-accent hero-title">em Cada Brinquedo!</span>
+                    </h1>
+                    <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
+                        No Bazar de Brinquedos, acreditamos que brincar é a melhor forma de aprender. Descubra brinquedos educativos, jogos de tabuleiro e as últimas novidades do mundo infantil.
+                    </p>
+                    <div class="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
+                        <a href="#produtos" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-lg font-bold rounded-xl btn-primary card-shadow hover:scale-[1.02] transition-transform">
+                            Ver Nossos Brinquedos
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:col-span-6 lg:flex lg:items-center">
+                    <!-- Placeholder de Imagem de Brinquedos com cores vibrantes -->
+                    <div class="w-full h-80 bg-gradient-to-tr from-yellow-300 to-accent rounded-[2rem] p-4 flex items-center justify-center card-shadow">
+                        <div class="text-center">
+                            <svg class="mx-auto h-20 w-20 text-white opacity-90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm-2.83-4L12 6.96l3.83 6.04H9.17z"/>
+                            </svg>
+                            <p class="mt-2 text-white font-semibold text-xl">
+                                [Imagem de Brinquedos Diversos]
+                            </p>
+                            <p class="text-sm text-white opacity-75">Blocos, bonecas e carros</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos em Destaque -->
+        <section id="produtos" class="py-16 bg-white border-t border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center animate-fade-in">
+                    <h2 class="text-base text-primary font-semibold tracking-wide uppercase">Nossos Favoritos</h2>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl">
+                        Os Brinquedos Mais Vendidos
+                    </p>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                    
+                    <!-- Produto 1 -->
+                    <div class="group relative bg-white p-6 rounded-2xl card-shadow transition transform hover:scale-[1.03] duration-300 animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="w-full min-h-60 bg-gray-200 aspect-w-1 aspect-h-1 rounded-xl overflow-hidden lg:h-60 lg:aspect-none flex items-center justify-center">
+                            <div class="text-center p-4">
+                                <svg class="mx-auto h-12 w-12 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM4 14v6l8 4 8-4v-6l-10 5z"/></svg>
+                                <p class="text-sm text-gray-600 mt-2">[Imagem de Blocos de Montar]</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">
+                                    <a href="#">
+                                        <span aria-hidden="true" class="absolute inset-0"></span>
+                                        Super Kit de Blocos Criativos
+                                    </a>
+                                </h3>
+                                <p class="mt-1 text-sm text-gray-500">Desenvolvimento Motor</p>
+                            </div>
+                            <p class="text-lg font-bold text-gray-900">R$ 149,90</p>
+                        </div>
+                    </div>
+
+                    <!-- Produto 2 -->
+                    <div class="group relative bg-white p-6 rounded-2xl card-shadow transition transform hover:scale-[1.03] duration-300 animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="w-full min-h-60 bg-gray-200 aspect-w-1 aspect-h-1 rounded-xl overflow-hidden lg:h-60 lg:aspect-none flex items-center justify-center">
+                            <div class="text-center p-4">
+                                <svg class="mx-auto h-12 w-12 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                <p class="text-sm text-gray-600 mt-2">[Imagem de Boneca Colecionável]</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">
+                                    <a href="#">
+                                        Boneca Aventureira Sofia
+                                    </a>
+                                </h3>
+                                <p class="mt-1 text-sm text-gray-500">Imaginação e Contação de Histórias</p>
+                            </div>
+                            <p class="text-lg font-bold text-gray-900">R$ 89,90</p>
+                        </div>
+                    </div>
+
+                    <!-- Produto 3 -->
+                    <div class="group relative bg-white p-6 rounded-2xl card-shadow transition transform hover:scale-[1.03] duration-300 animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="w-full min-h-60 bg-gray-200 aspect-w-1 aspect-h-1 rounded-xl overflow-hidden lg:h-60 lg:aspect-none flex items-center justify-center">
+                            <div class="text-center p-4">
+                                <svg class="mx-auto h-12 w-12 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.61 18.25 5 17 5H7c-1.25 0-1.72.61-1.92 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM7 17l.75-2h9.5l.75 2H7zM17 10H7l-.5-1h11l-.5 1z"/></svg>
+                                <p class="text-sm text-gray-600 mt-2">[Imagem de Carro de Controle Remoto]</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">
+                                    <a href="#">
+                                        Carrinho Turbo X-treme (RC)
+                                    </a>
+                                </h3>
+                                <p class="mt-1 text-sm text-gray-500">Coordenação e Velocidade</p>
+                            </div>
+                            <p class="text-lg font-bold text-gray-900">R$ 219,50</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center animate-fade-in" style="animation-delay: 0.4s;">
+                    <a href="#" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-lg font-bold rounded-xl text-blue-800 bg-yellow-300 hover:bg-yellow-400 transition card-shadow">
+                        Explorar Catálogo Completo
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Sobre Nós -->
+        <section id="sobre" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+                    <div class="animate-fade-in">
+                        <h2 class="text-base text-primary font-semibold tracking-wide uppercase">Nossa Missão</h2>
+                        <p class="mt-2 text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl">
+                            Quem Somos e Por Que Brincar Importa
+                        </p>
+                        <p class="mt-4 text-xl text-gray-500 leading-relaxed">
+                            O Bazar de Brinquedos nasceu do sonho de levar alegria e desenvolvimento para crianças de todas as idades. Selecionamos cuidadosamente cada item, priorizando a segurança, a qualidade e o valor educativo.
+                        </p>
+                        <ul class="mt-6 space-y-4 text-lg text-gray-600">
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0">
+                                    <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                                <span class="ml-3">Foco em Brinquedos Educativos.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0">
+                                    <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                                <span class="ml-3">Segurança e Qualidade Certificadas.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0">
+                                    <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                                <span class="ml-3">Entrega Rápida em todo o Brasil.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-10 lg:mt-0 animate-fade-in" style="animation-delay: 0.2s;">
+                         <!-- Placeholder de Imagem da Loja ou Equipe -->
+                        <div class="w-full h-80 bg-gradient-to-tl from-primary to-blue-300 rounded-[2rem] p-4 flex items-center justify-center card-shadow">
+                            <div class="text-center">
+                                <svg class="mx-auto h-20 w-20 text-white opacity-90" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12c-2.48 0-4.5-2.02-4.5-4.5s2.02-4.5 4.5-4.5 4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5zm0-7a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/>
+                                </svg>
+                                <p class="mt-2 text-white font-semibold text-xl">
+                                    [Imagem de Missão/Visão da Empresa]
+                                </p>
+                                <p class="text-sm text-white opacity-75">Sempre focados na alegria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Chamada para Ação Final -->
+        <section class="bg-primary py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                    Pronto para Começar a Diversão?
+                </h2>
+                <p class="mt-4 text-xl text-blue-200">
+                    Navegue pelas nossas categorias e encontre o presente perfeito!
+                </p>
+                <div class="mt-8">
+                    <a href="#produtos" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-xl font-bold rounded-2xl btn-primary hover:scale-105 transition-transform">
+                        Descubra os Melhores Brinquedos
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Coluna 1: Logo -->
+                <div class="col-span-2 md:col-span-1">
+                    <h3 class="text-xl font-extrabold text-white tracking-tight mb-4">
+                        <span class="text-yellow-300">Bazar</span> de Brinquedos
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        O melhor lugar para encontrar o sorriso de uma criança.
+                    </p>
+                </div>
+                
+                <!-- Coluna 2: Navegação Rápida -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Navegação</h3>
+                    <ul role="list" class="mt-4 space-y-4">
+                        <li><a href="#inicio" class="text-base text-gray-400 hover:text-white">Início</a></li>
+                        <li><a href="#produtos" class="text-base text-gray-400 hover:text-white">Produtos</a></li>
+                        <li><a href="#sobre" class="text-base text-gray-400 hover:text-white">Sobre Nós</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Fale Conosco</h3>
+                    <ul role="list" class="mt-4 space-y-4">
+                        <li class="text-base text-gray-400">Email: contato@bazarbrinquedos.com.br</li>
+                        <li class="text-base text-gray-400">Telefone: (99) 99999-9999</li>
+                        <li class="text-base text-gray-400">Endereço: Rua da Alegria, 123 - Cidade Feliz</li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 4: Redes Sociais -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Siga-nos</h3>
+                    <div class="mt-4 flex space-x-6">
+                        <!-- Ícones de Redes Sociais (SVG simples para placeholder) -->
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07c3.252.148 4.772 1.638 4.92 4.743.058 1.267.069 1.647.069 4.849 0 3.204-.012 3.584-.07 4.85-1.996 4.77-5.96 5.378-7.91 5.437H8.8c-1.95.06-5.91-.54-7.91-5.437-.058-1.267-.069-1.647-.069-4.849 0-3.204.012-3.584.07-4.85 2.05-4.77 6.01-5.378 7.91-5.437z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c-2.4 1.32-4.7 1.95-7.3 2.1-1.3-1.47-3.26-2.4-5.4-2.4-3.5 0-6.3 2.8-6.3 6.3 0 .5.08 1.05.2 1.55-5.2-.2-9.8-2.7-12.9-6.4C3.88 11.23 4 12 4 12.8c0 2.2-1.12 4.12-2.8 5.2 0-.07 0-.14 0-.2 0-.5.2-1.02.5-1.46-1.05-.03-2.06-.3-2.93-.84v.05c0 3.03 2.1 5.56 4.9 6.13-.5.13-1 .2-1.5.2-.36 0-.7-.04-1.05-.1 1.25 4.9 5.8 8.5 11 8.6-4.5 3.5-10.2 5.5-16.4 5.5-1.06 0-2.07-.06-3.08-.18C2.9 22.8 12.5 18 16.9 12.6c1.1-1.3 1.9-2.8 2.3-4.5.38-1.5.15-3.1-.64-4.5z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-400 xl:text-center">&copy; 2025 Bazar de Brinquedos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
